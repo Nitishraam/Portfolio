@@ -483,7 +483,10 @@ if (window.matchMedia("(pointer: fine)").matches) {
 
 const contactForm = document.getElementById("contactForm");
 
+const API_URL = "http://127.0.0.1:5000/api/contact";
+
 if (contactForm) {
+
     contactForm.addEventListener("submit", async function (event) {
 
         event.preventDefault();
@@ -503,35 +506,47 @@ if (contactForm) {
             message: messageInput.value.trim()
         };
 
+        if (
+            !formData.name ||
+            !formData.email ||
+            !formData.subject ||
+            !formData.message
+        ) {
+            formMessage.textContent = "All fields are required.";
+            formMessage.style.color = "red";
+            return;
+        }
+
         sendBtn.disabled = true;
         sendBtn.textContent = "Sending...";
         formMessage.textContent = "";
 
         try {
 
-            const response = await fetch(
-                "http://127.0.0.1:5000/api/contact",
-                {
-                    method: "POST",
-                    headers: {
-                        "Content-Type": "application/json"
-                    },
-                    body: JSON.stringify(formData)
-                }
-            );
+            const response = await fetch(API_URL, {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify(formData)
+            });
 
             const result = await response.json();
 
             if (response.ok && result.success) {
 
-                formMessage.textContent = result.message;
+                formMessage.textContent =
+                    result.message || "Message sent successfully!";
+
                 formMessage.style.color = "green";
 
                 contactForm.reset();
 
             } else {
 
-                formMessage.textContent = result.message;
+                formMessage.textContent =
+                    result.message || "Something went wrong.";
+
                 formMessage.style.color = "red";
 
             }
@@ -541,17 +556,19 @@ if (contactForm) {
             console.error("Contact Form Error:", error);
 
             formMessage.textContent =
-                "Backend server connection failed.";
+                "Unable to connect to the backend server.";
 
             formMessage.style.color = "red";
 
         } finally {
 
             sendBtn.disabled = false;
+
             sendBtn.innerHTML =
                 'Send Message <i class="fas fa-paper-plane"></i>';
 
         }
 
     });
+
 }
