@@ -1,0 +1,502 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nitishraam | Full Stack Developer</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- INTRO SCREEN -->
+    <div class="intro-screen" id="introScreen">
+        <canvas id="introCanvas"></canvas>
+        <div class="intro-glow intro-glow-one"></div>
+        <div class="intro-glow intro-glow-two"></div>
+
+        <div class="intro-content">
+            <div class="intro-logo">N</div>
+            <p class="intro-small">WELCOME TO MY DIGITAL SPACE</p>
+            <h1>NITISH<span>RAAM</span></h1>
+            <p class="intro-role">FULL STACK DEVELOPER</p>
+
+            <div class="progress-track">
+                <div class="progress-fill" id="introProgress"></div>
+            </div>
+
+            <div class="progress-info">
+                <span id="introStatus">INITIALIZING EXPERIENCE</span>
+                <span id="introPercent">0%</span>
+            </div>
+        </div>
+        <div class="intro-footer">DESIGNED WITH PASSION</div>
+    </div>
+
+    <!-- LIVE BACKGROUND -->
+    <div class="live-background">
+        <canvas id="backgroundCanvas"></canvas>
+        <div class="aurora aurora-one"></div>
+        <div class="aurora aurora-two"></div>
+        <div class="aurora aurora-three"></div>
+        <div class="background-grid"></div>
+        <div class="background-vignette"></div>
+    </div>
+
+    <!-- NAVBAR -->
+    <header class="header">
+        <a href="#home" class="logo">NITISH<span>.</span></a>
+
+        <nav class="navbar" id="navbar">
+            <a href="#home" class="nav-link active">Home</a>
+            <a href="#about" class="nav-link">About</a>
+            <a href="#skills" class="nav-link">Skills</a>
+            <a href="#experience" class="nav-link">Experience</a>
+            <a href="#services" class="nav-link">Services</a>
+            <a href="#projects" class="nav-link">Projects</a>
+            <a href="#education" class="nav-link">Education</a>
+            <a href="#contact" class="nav-link">Contact</a>
+        </nav>
+
+        <div class="nav-actions">
+            <button class="theme-toggle" id="themeToggle" aria-label="Switch theme">
+                <i class="fa-solid fa-moon" id="themeIcon"></i>
+            </button>
+
+            <a href="#contact" class="nav-button">Let's Talk <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+
+            <button class="menu-btn" id="menuBtn" aria-label="Open menu">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+        </div>
+    </header>
+
+    <main>
+
+        <!-- HOME -->
+        <section class="hero section" id="home">
+            <div class="hero-container">
+
+                <div class="hero-content reveal">
+                    <div class="available">
+                        <span class="available-dot"></span>
+                        AVAILABLE FOR OPPORTUNITIES
+                    </div>
+
+                    <p class="hero-intro">HELLO, I'M</p>
+                    <h1>Nitish<span>raam</span></h1>
+
+                    <h2>I'm a <span class="typing-text" id="typingText"></span><span class="typing-cursor">|</span></h2>
+
+                    <p class="hero-description">
+                        I build modern, responsive and user-friendly web experiences.
+                        I enjoy transforming creative ideas into functional digital
+                        products with clean code and thoughtful design.
+                    </p>
+
+                    <div class="hero-buttons">
+                        <a href="#projects" class="btn btn-primary">
+                            Explore My Work <i class="fa-solid fa-arrow-right"></i>
+                        </a>
+
+                        <a href="resume.pdf" target="_blank" class="btn btn-outline">
+                            <i class="fa-solid fa-eye"></i> View Resume
+                        </a>
+
+                        <a href="resume.pdf" download class="download-link">
+                            <i class="fa-solid fa-download"></i> Download CV
+                        </a>
+                    </div>
+
+                    <div class="social-links">
+                        <a href="https://github.com/" target="_blank" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+                        <a href="https://linkedin.com/" target="_blank" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+                        <a href="mailto:yourmail@example.com" aria-label="Email"><i class="fa-solid fa-envelope"></i></a>
+                    </div>
+                </div>
+
+                <div class="hero-visual reveal">
+                    <div class="photo-orbit orbit-one"></div>
+                    <div class="photo-orbit orbit-two"></div>
+
+                    <div class="profile-frame">
+                        <div class="profile-glow"></div>
+                        <div class="profile-circle">
+                            <img src="./Img/me.jpeg" alt="Nitishraam profile photo" class="profile-img">
+                        </div>
+                    </div>
+
+                    <div class="floating-card card-top">
+                        <i class="fa-solid fa-code"></i>
+                        <div>
+                            <strong>Developer</strong>
+                            <small>Creative Thinker</small>
+                        </div>
+                    </div>
+
+                    <div class="floating-card card-bottom">
+                        <i class="fa-solid fa-laptop-code"></i>
+                        <div>
+                            <strong>Full Stack</strong>
+                            <small>Web Development</small>
+                        </div>
+                    </div>
+
+                    <span class="visual-label">CREATIVE • CODE • INNOVATE</span>
+                </div>
+
+            </div>
+
+            <a href="#about" class="scroll-down">
+                SCROLL TO EXPLORE <i class="fa-solid fa-arrow-down"></i>
+            </a>
+        </section>
+
+        <!-- ABOUT -->
+        <section class="section" id="about">
+            <div class="section-heading reveal">
+                <span class="section-label">GET TO KNOW ME</span>
+                <h2>About <span>Me</span></h2>
+                <p>A little about my journey, passion and approach to development.</p>
+            </div>
+
+            <div class="about-container">
+                <div class="about-image reveal">
+                    <div class="about-image-box">
+                        <img src="./Img/me2.png" alt="About Nitishraam">
+                        <div class="image-caption">BUILDING IDEAS INTO REALITY</div>
+                    </div>
+                </div>
+
+                <div class="about-content reveal">
+                    <span class="sub-heading">WHO I AM</span>
+                    <h3>Turning ideas into <span>digital experiences.</span></h3>
+
+                    <p>
+                        I am a Computer Science graduate and Full Stack Developer
+                        interested in building modern web applications. I enjoy
+                        working on both frontend and backend technologies.
+                    </p>
+
+                    <p>
+                        My focus is on writing clean code, creating responsive
+                        interfaces and continuously improving my development skills.
+                    </p>
+
+                    <div class="about-details">
+                        <div><span>Name</span><strong>Nitishraam</strong></div>
+                        <div><span>Degree</span><strong>B.E. - Computer Science</strong></div>
+                        <div><span>Location</span><strong>Pudukkottai, Tamilnadu, India</strong></div>
+                        <div><span>Specialization</span><strong>Full Stack Development</strong></div>
+                    </div>
+
+                    <a href="#contact" class="btn btn-primary">Let's Connect <i class="fa-solid fa-arrow-right"></i></a>
+                </div>
+            </div>
+        </section>
+
+        <!-- SKILLS -->
+        <section class="section" id="skills">
+            <div class="section-heading reveal">
+                <span class="section-label">MY EXPERTISE</span>
+                <h2>Technical <span>Skills</span></h2>
+                <p>Technologies and tools I use to bring digital ideas to life.</p>
+            </div>
+
+            <div class="skills-grid">
+                <div class="skill-card reveal"><i class="fa-brands fa-html5"></i><h3>HTML5</h3><p>Web Structure</p></div>
+                <div class="skill-card reveal"><i class="fa-brands fa-css3-alt"></i><h3>CSS3</h3><p>Modern Styling</p></div>
+                <div class="skill-card reveal"><i class="fa-brands fa-js"></i><h3>JavaScript</h3><p>Interactive Web</p></div>
+                <div class="skill-card reveal"><i class="fa-brands fa-react"></i><h3>React.js</h3><p>Frontend Library</p></div>
+                <div class="skill-card reveal"><i class="fa-brands fa-node-js"></i><h3>Python</h3><p>Backend Runtime</p></div>
+                <div class="skill-card reveal"><i class="fa-solid fa-database"></i><h3>MySQL</h3><p>Database</p></div>
+                <div class="skill-card reveal"><i class="fa-brands fa-git-alt"></i><h3>Git</h3><p>Version Control</p></div>
+                <div class="skill-card reveal"><i class="fa-brands fa-git-alt"></i><h3>Visual studio</h3><p>Coding Tool</p></div>
+            </div>
+        </section>
+
+        <!-- EXPERIENCE -->
+        <section class="section" id="experience">
+            <div class="section-heading reveal">
+                <span class="section-label">MY JOURNEY</span>
+                <h2>Work <span>Experience</span></h2>
+                <p>My professional journey and development experience.</p>
+            </div>
+
+            <div class="timeline">
+                <div class="timeline-item reveal">
+                    <span class="timeline-dot"></span>
+                    <div class="timeline-card">
+                        <span class="timeline-date"></span>May 2025 - Present
+                        <h3>Full Stack Developer</h3>
+                        <h4>Stackly</h4>
+                        <p>
+                           Responsibilities: <br>
+
+                            Developed responsive and interactive web pages using HTML5, CSS3, JavaScript, and React.js.
+
+                            Designed user-friendly interfaces with a focus on usability and visual consistency.
+
+                            Implemented reusable UI components using React.js.
+
+                            Integrated REST APIs to display dynamic data on web applications.
+
+                            Optimized website performance, responsiveness, and cross-browser compatibility.
+
+                            Identified and resolved frontend bugs to improve application functionality.
+                        </p>
+                        <p>
+                            Technologies Used: <br>
+                            HTML5, CSS3, JavaScript, React.js, Bootstrap, Tailwind CSS, Git, GitHub, VS Code, Postman.
+                        </p>
+                        <p>
+                            Key Contributions: <br>
+
+                            Built responsive web interfaces for desktop, tablet, and mobile devices.
+
+                            Created reusable components to improve code reusability and maintainability.
+
+                            Enhanced user experience through interactive elements and modern UI designs.
+
+                            Collaborated with backend developers to integrate APIs and deliver functional web applications.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SERVICES -->
+        <section class="section" id="services">
+            <div class="section-heading reveal">
+                <span class="section-label">WHAT I DO</span>
+                <h2>My <span>Services</span></h2>
+                <p>Development services focused on usability, quality and performance.</p>
+            </div>
+
+            <div class="services-grid">
+                <div class="service-card reveal">
+                    <span class="service-number">01</span>
+                    <div class="service-icon"><i class="fa-solid fa-code"></i></div>
+                    <h3>Web Development</h3>
+                    <p>Building responsive and modern websites using HTML, CSS, JavaScript and modern frameworks.</p>
+                </div>
+
+                <div class="service-card reveal">
+                    <span class="service-number">02</span>
+                    <div class="service-icon"><i class="fa-solid fa-layer-group"></i></div>
+                    <h3>Frontend Development</h3>
+                    <p>Creating interactive interfaces with a focus on design, accessibility and user experience.</p>
+                </div>
+
+                <div class="service-card reveal">
+                    <span class="service-number">03</span>
+                    <div class="service-icon"><i class="fa-solid fa-database"></i></div>
+                    <h3>Backend Development</h3>
+                    <p>Developing server-side functionality, APIs and database integrations for web applications.</p>
+                </div>
+
+                <div class="service-card reveal">
+                    <span class="service-number">04</span>
+                    <div class="service-icon"><i class="fa-solid fa-mobile-screen"></i></div>
+                    <h3>Responsive Design</h3>
+                    <p>Designing web experiences that adapt smoothly to mobile, tablet and desktop screens.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- PROJECTS -->
+        <section class="section" id="projects">
+            <div class="section-heading reveal">
+                <span class="section-label">MY RECENT WORK</span>
+                <h2>Featured <span>Projects</span></h2>
+                <p>A selection of projects that demonstrate my development skills.</p>
+            </div>
+
+            <div class="projects-grid">
+                <article class="project-card reveal">
+                    <div class="project-image">
+                        <img src="./Img/meeting.webp" alt="Netflix clone project">
+                        <span class="project-tag">Web Design</span>
+                    </div>
+                    <div class="project-info">
+                        <span class="project-category">WEB APPLICATION</span>
+                        <h3>Meeting Web App</h3>
+                        <p>Designed and developed a modern, responsive meeting web application that allows users to connect and collaborate through virtual meetings. Focused on creating an intuitive interface with seamless navigation and an engaging user experience.</p>
+                        <div class="project-tech"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>Responsive</span></div>
+                        <a href="https://nitishraam.github.io/Meeting/" class="project-link">View Project <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+                    </div>
+                </article>
+
+                <article class="project-card reveal">
+                    <div class="project-image">
+                        <img src="./Img/shopify.jpg" alt="E-commerce website">
+                        <span class="project-tag">WEB DESIGN</span>
+                    </div>
+                    <div class="project-info">
+                        <span class="project-category">Shopify</span>
+                        <h3>Shopify Website</h3>
+                        <p>Developed a modern and responsive e-commerce website inspired by Shopify, providing users with a smooth and user-friendly online shopping experience. Designed an attractive interface with product listings, product details, shopping cart, and easy navigation.</p>
+                        <div class="project-tech"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>Responsive</span></div>
+                        <a href="https://nitishraam.github.io/Shopify/" class="project-link">View Project <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+                    </div>
+                </article>
+
+                <article class="project-card reveal">
+                    <div class="project-image">
+                        <img src="./Img/furniture.jpg" alt="Personal portfolio website">
+                        <span class="project-tag">Furniture PROJECT</span>
+                    </div>
+                    <div class="project-info">
+                        <span class="project-category">Furniture</span>
+                        <h3>Furniture website</h3>
+                        <p>Designed and developed a modern, responsive furniture shopping website that showcases a wide range of furniture products with an attractive and user-friendly interface. Focused on creating a smooth browsing experience with elegant layouts and visually appealing product displays.</p>
+                        <div class="project-tech"><span>HTML</span><span>CSS</span><span>JavaScript</span></div>
+                        <a href="https://nitishraam.github.io/Furniture/" class="project-link">View Project <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- EDUCATION -->
+        <section class="section" id="education">
+            <div class="section-heading reveal">
+                <span class="section-label">MY QUALIFICATIONS</span>
+                <h2>Education <span>Journey</span></h2>
+                <p>The academic milestones that shaped my technical foundation.</p>
+            </div>
+
+            <div class="education-grid">
+                <div class="education-card reveal">
+                    <span class="education-year">2020 – 2024</span>
+                    <i class="fa-solid fa-graduation-cap"></i>
+                    <h3>B.E - Computer Science and Engineering</h3>
+                    <p>Sri Ramakrishna Institute of Technology, Coimbatore, Tamilnadu.</p>
+                   
+                </div>
+
+                <div class="education-card reveal">
+                    <span class="education-year">2020</span>
+                    <i class="fa-solid fa-school"></i>
+                    <h3>Higher Secondary</h3>
+                    <p>Laurel Higher Secondary School, Pudukkottai, Tamilnadu.</p>
+                   
+                </div>
+
+                <div class="education-card reveal">
+                    <span class="education-year">2018</span>
+                    <i class="fa-solid fa-book-open"></i>
+                    <h3>SSLC</h3>
+                    <p>Laurel Higher Secondary School, Pudukkottai, Tamilnadu.</p>
+                    
+                </div>
+            </div>
+        </section>
+
+        <!-- CONTACT -->
+       
+        <section class="contact-section" id="contact">
+            <div class="contact-container">
+
+                <div class="contact-info">
+                    <span class="section-tag">GET IN TOUCH</span>
+                    <h2>Let's Work <span>Together</span></h2>
+                    <p>
+                        Have a project in mind or want to discuss an opportunity?
+                        Send me a message. I'll get back to you soon.
+                    </p>
+
+                    <div class="contact-detail">
+                        <i class="fas fa-envelope"></i>
+                        <div>
+                            <h4>Email</h4>
+                            <p>yourmail@gmail.com</p>
+                        </div>
+                    </div>
+
+                    <div class="contact-detail">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <div>
+                            <h4>Location</h4>
+                            <p>Chennai, Tamil Nadu</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="contact-form-box">
+                    <h3>Send Me a Message</h3>
+
+                    <form id="contactForm">
+
+                        <div class="form-group">
+                            <label for="contactName">Your Name</label>
+                            <input
+                                type="text"
+                                id="contactName"
+                                name="name"
+                                placeholder="Enter your name"
+                                required
+                            >
+                        </div>
+
+                        <div class="form-group">
+                            <label for="contactEmail">Your Email</label>
+                            <input
+                                type="email"
+                                id="contactEmail"
+                                name="email"
+                                placeholder="Enter your email"
+                                required
+                            >
+                        </div>
+
+                        <div class="form-group">
+                            <label for="contactSubject">Subject</label>
+                            <input
+                                type="text"
+                                id="contactSubject"
+                                name="subject"
+                                placeholder="Enter subject"
+                            >
+                        </div>
+
+                        <div class="form-group">
+                            <label for="contactMessage">Your Message</label>
+                            <textarea
+                                id="contactMessage"
+                                name="message"
+                                rows="5"
+                                placeholder="Write your message..."
+                                required
+                            ></textarea>
+                        </div>
+
+                        <button type="submit" id="sendBtn">
+                            <span>Send Message</span>
+                            <i class="fas fa-paper-plane"></i>
+                        </button>
+
+                        <p id="formMessage"></p>
+
+                    </form>
+                </div>
+
+            </div>
+        </section>
+
+
+    </main>
+
+    <footer class="footer">
+        <p>© 2026 <span>Nitishraam</span>. Designed & Developed with passion.</p>
+        <a href="#home" class="back-top"><i class="fa-solid fa-arrow-up"></i></a>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
