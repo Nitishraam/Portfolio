@@ -482,8 +482,7 @@ if (window.matchMedia("(pointer: fine)").matches) {
 ========================================= */
 
 const contactForm = document.getElementById("contactForm");
-
-const API_URL = "http://127.0.0.1:5000/api/contact";
+const API_URL = "https://portfolio-6w8g.onrender.com/api/contact";
 
 if (contactForm) {
 
