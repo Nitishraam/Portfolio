@@ -4,9 +4,8 @@ from flask_cors import CORS
 from dotenv import load_dotenv
 import mysql.connector
 import os
-import smtplib
 import re
-from email.message import EmailMessage
+import requests
 
 load_dotenv()
 
@@ -32,27 +31,24 @@ def get_db_connection():
 
 
 # =========================================
-# 2. GMAIL NOTIFICATION
+# 2. RESEND EMAIL NOTIFICATION
 # =========================================
 
 def send_email_notification(name, visitor_email, subject, message):
 
-    mail_username = os.getenv("MAIL_USERNAME")
-    mail_password = os.getenv("MAIL_PASSWORD")
+    resend_api_key = os.getenv("RESEND_API_KEY")
+    mail_from = os.getenv("MAIL_FROM")
     receiver_email = os.getenv("RECEIVER_EMAIL")
 
-    if not all([mail_username, mail_password, receiver_email]):
-        raise ValueError("Gmail settings are missing.")
+    if not all([resend_api_key, mail_from, receiver_email]):
+        raise ValueError("Resend email settings are missing.")
 
-    email = EmailMessage()
-
-    email["From"] = mail_username
-    email["To"] = receiver_email
-    email["Subject"] = f"New Portfolio Contact: {subject}"
-    email["Reply-To"] = visitor_email
-
-    email.set_content(
-        f"""
+    email_data = {
+        "from": mail_from,
+        "to": [receiver_email],
+        "subject": f"New Portfolio Contact: {subject}",
+        "reply_to": visitor_email,
+        "text": f"""
 New message received from your portfolio website.
 
 Name: {name}
@@ -64,18 +60,24 @@ Subject: {subject}
 Message:
 {message}
 """
+    }
+
+    response = requests.post(
+        "https://api.resend.com/emails",
+        headers={
+            "Authorization": f"Bearer {resend_api_key}",
+            "Content-Type": "application/json"
+        },
+        json=email_data,
+        timeout=20
     )
 
-    server_name = os.getenv("MAIL_SERVER", "smtp.gmail.com")
-    server_port = int(os.getenv("MAIL_PORT", "587"))
+    if response.status_code not in [200, 201]:
+        raise Exception(
+            f"Resend API Error: {response.status_code} - {response.text}"
+        )
 
-    with smtplib.SMTP(server_name, server_port, timeout=20) as server:
-
-        server.starttls()
-
-        server.login(mail_username, mail_password)
-
-        server.send_message(email)
+    return response.json()
 
 
 # =========================================
@@ -166,7 +168,6 @@ def save_contact():
     try:
 
         connection = get_db_connection()
-
         cursor = connection.cursor()
 
         sql = """
@@ -222,7 +223,7 @@ def save_contact():
 
     except Exception:
 
-        app.logger.exception("Gmail notification failed")
+        app.logger.exception("Resend email notification failed")
 
         return jsonify({
             "success": True,
